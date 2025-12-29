@@ -5,12 +5,12 @@ import { stateVars, stateElements } from "./states.js";
 import { assignSongsContainer } from "./main-handlers.js";
 
 export function playerController(state, playingNow, embed) {
-    const mcc = document.querySelector(`.music-container[data-id="${playingNow}"]`);
+    const musicContainerCurrent = document.querySelector(`.music-container[data-id="${playingNow}"]`);
     const mci = document.querySelector(`.music-container[data-id="${playingNow}"] img`);
     const scc = document.querySelector(`#controlState img`);
 
     const defWinTitle = `YT-Reshuffler - ${stateVars.playlistSettings.playlistName}`;
-    const currPlayWinTitle = `Now Playing - ${mcc.dataset.title}`;
+    const currPlayWinTitle = `Now Playing - ${musicContainerCurrent.dataset.title}`;
 
     if (stateVars.playingNow != null) {
         switch (state) {
@@ -59,17 +59,17 @@ export function changePlayer(musicContainer) {
     // Change music
     if (stateVars.playingBefore != stateVars.playingNow) {
         // Add stateIcon to the current playing song on right side
-        const mcc = document.querySelector(`.music-container[data-id="${stateVars.playingNow}"]`);
-        mcc.classList.add("playing");
-        mcc.insertAdjacentHTML("beforeend", HTMLs.stateIcon("mini", "pause"));
+        const musicContainerCurrent = document.querySelector(`.music-container[data-id="${stateVars.playingNow}"]`);
+        musicContainerCurrent.classList.add("playing");
+        musicContainerCurrent.insertAdjacentHTML("beforeend", HTMLs.stateIcon("mini", "pause"));
 
-        stateElements.info.innerHTML = `<span style="font-size: 8pt">${mcc.dataset.pos}.</span> ${mcc.dataset.title}`;
+        stateElements.info.innerHTML = `<span style="font-size: 8pt">${musicContainerCurrent.dataset.pos}.</span> ${musicContainerCurrent.dataset.title}`;
 
         // Remove the stateIcon on previous song
         if (stateVars.playingBefore != null) {
-            const mcb = document.querySelector(`.music-container[data-id="${stateVars.playingBefore}"]`);
-            mcb.classList.remove("playing");
-            mcb.removeChild(mcb.lastElementChild);
+            const musicContainerBefore = document.querySelector(`.music-container[data-id="${stateVars.playingBefore}"]`);
+            musicContainerBefore.classList.remove("playing");
+            musicContainerBefore.removeChild(musicContainerBefore.lastElementChild);
         }
 
         window.playlistAPI.changeWindowTitle(`Now Playing - ${musicContainer.dataset.title}`);
