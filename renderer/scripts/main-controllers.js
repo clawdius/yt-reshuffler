@@ -6,8 +6,8 @@ import { assignSongsContainer } from "./main-handlers.js";
 
 export function playerController(state, playingNow, embed) {
     const musicContainerCurrent = document.querySelector(`.music-container[data-id="${playingNow}"]`);
-    const mci = document.querySelector(`.music-container[data-id="${playingNow}"] img`);
-    const scc = document.querySelector(`#controlState img`);
+    const musicContainerImage = document.querySelector(`.music-container[data-id="${playingNow}"] img`);
+    const stateControlImage = document.querySelector(`#controlState img`);
 
     const defWinTitle = `YT-Reshuffler - ${stateVars.playlistSettings.playlistName}`;
     const currPlayWinTitle = `Now Playing - ${musicContainerCurrent.dataset.title}`;
@@ -18,8 +18,8 @@ export function playerController(state, playingNow, embed) {
                 // Pausing a played video
                 embed ? null : player.pauseVideo();
 
-                mci.src = embed ? "/renderer/assets/pause-icon.svg" : "/renderer/assets/play-icon.svg";
-                scc.src = "/renderer/assets/pause-icon.svg";
+                musicContainerImage.src = embed ? "/renderer/assets/pause-icon.svg" : "/renderer/assets/play-icon.svg";
+                stateControlImage.src = "/renderer/assets/pause-icon.svg";
 
                 embed ? window.playlistAPI.changeWindowTitle(currPlayWinTitle) : window.playlistAPI.changeWindowTitle(defWinTitle);
 
@@ -30,8 +30,8 @@ export function playerController(state, playingNow, embed) {
                 // Playing a paused / stopped video
                 embed ? null : player.playVideo();
 
-                mci.src = embed ? "/renderer/assets/play-icon.svg" : "/renderer/assets/pause-icon.svg";
-                scc.src = "/renderer/assets/play-icon.svg";
+                musicContainerImage.src = embed ? "/renderer/assets/play-icon.svg" : "/renderer/assets/pause-icon.svg";
+                stateControlImage.src = "/renderer/assets/play-icon.svg";
 
                 embed ? window.playlistAPI.changeWindowTitle(defWinTitle) : window.playlistAPI.changeWindowTitle(currPlayWinTitle);
 
