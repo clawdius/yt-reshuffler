@@ -1,6 +1,6 @@
 import { stateVars, stateElements } from "./states.js";
 import { debounce, jumpTo, search, resetSearch, loader, getCurrentMusicPosition } from "./utils.js";
-import { changePlayer, resetPlaylist, playNext, playPrevious, playerController, randomizer } from "./main-controllers.js";
+import { changePlayer, playlistController, playNext, playPrevious, playerController, randomizer } from "./main-controllers.js";
 
 export function assignSongsContainer() {
     stateVars.songs = document.querySelectorAll(".music-container");
@@ -31,7 +31,7 @@ function assignButtons() {
 
         loader("on", "Fetching data from YouTube...");
         await window.playlistAPI.fetchDataFromYT(stateVars.playlistSettings.playlistID);
-        await resetPlaylist(stateVars.playlistSettings.playlistName).then(() => {
+        await playlistController.reset(stateVars.playlistSettings.playlistName).then(() => {
             stateElements.fetcher.addEventListener("click", fetcherHandler);
             loader("off");
         });
@@ -58,7 +58,7 @@ function assignButtons() {
     stateElements.reshuffler.addEventListener("click", async () => {
         loader("on", "Reshufling playlist...");
         const shuffledName = await window.playlistAPI.shufflePlaylist(stateVars.playlistSettings.playlistName);
-        await resetPlaylist(shuffledName, stateElements.searchInput).then(() => {
+        await playlistController.reset(shuffledName, stateElements.searchInput).then(() => {
             loader("off");
         });
     });

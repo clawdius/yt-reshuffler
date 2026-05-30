@@ -92,56 +92,6 @@ export function changePlayer(musicContainer) {
     }
 }
 
-export async function loadPlaylist(name) {
-    let res = await window.playlistAPI.loadPlaylist(name);
-
-    if (stateElements.playlistContainer.innerHTML != "") {
-        stateElements.playlistContainer.innerHTML = "";
-    }
-
-    let musicContainer;
-    let pos = 1;
-
-    for (let s of res.songs) {
-        // Not-so-hacky workaround because I don't want to use `createElement`
-        musicContainer = HTMLs.musicContainer(s.title, channelCleaner(s.channel), s.id, pos, s.thumbnail);
-        stateElements.playlistContainer.insertAdjacentHTML("beforeend", musicContainer);
-        pos++;
-    }
-
-    // Default presence value for loading playlist
-    if (stateVars.appSettings.useDiscord) {
-        window.richPresence.setActivity({
-            title: name,
-            details: "Browsing musics",
-        });
-    }
-
-    // Assign containers function every playlist load
-    return assignSongsContainer();
-}
-
-export async function resetPlaylist(name) {
-    await loadPlaylist(name);
-
-    stateVars.playingBefore = null;
-    stateVars.playingNow = null;
-
-    // Resets column width
-    changeLayout("reset");
-
-    // Resets search
-    resetSearch();
-
-    // Resets info
-    stateElements.info.innerHTML = "";
-
-    // Scroll to first music
-    jumpTo(1, "smooth");
-
-    return player.pauseVideo();
-}
-
 export function playNext() {
     if (stateVars.playingNow != null) {
         // -- Empty search value, just play next.
@@ -207,3 +157,61 @@ export function randomizer() {
     const rIndex = Math.floor(Math.random() * stateVars.songs.length);
     return changePlayer(stateVars.songs[rIndex]);
 }
+
+// export let playerController = {
+//     chageDirection: {
+//         next() {},
+//         previous() {},
+//     },
+// };
+
+export let playlistController = {
+    async load(name) {
+        let res = await window.playlistAPI.loadPlaylist(name);
+
+        if (stateElements.playlistContainer.innerHTML != "") {
+            stateElements.playlistContainer.innerHTML = "";
+        }
+
+        let musicContainer;
+        let pos = 1;
+
+        for (let s of res.songs) {
+            // Not-so-hacky workaround because I don't want to use `createElement`
+            musicContainer = HTMLs.musicContainer(s.title, channelCleaner(s.channel), s.id, pos, s.thumbnail);
+            stateElements.playlistContainer.insertAdjacentHTML("beforeend", musicContainer);
+            pos++;
+        }
+
+        // Default presence value for loading playlist
+        if (stateVars.appSettings.useDiscord) {
+            window.richPresence.setActivity({
+                title: name,
+                details: "Browsing musics",
+            });
+        }
+
+        // Assign containers function every playlist load
+        return assignSongsContainer();
+    },
+    async reset(name) {
+        await playlistController.load(name);
+
+        stateVars.playingBefore = null;
+        stateVars.playingNow = null;
+
+        // Resets column width
+        changeLayout("reset");
+
+        // Resets search
+        resetSearch();
+
+        // Resets info
+        stateElements.info.innerHTML = "";
+
+        // Scroll to first music
+        jumpTo(1, "smooth");
+
+        return player.pauseVideo();
+    },
+};

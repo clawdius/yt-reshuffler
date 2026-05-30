@@ -1,7 +1,7 @@
 import { stateVars, stateElements } from "./states.js";
 import * as HTMLs from "./HTMLs.js";
 import { assignHandlers } from "./main-handlers.js";
-import { loadPlaylist, playerController, playNext } from "./main-controllers.js";
+import { playerController, playlistController, playNext } from "./main-controllers.js";
 import { loader } from "./utils.js";
 
 async function startUp() {
@@ -46,13 +46,13 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 window.onload = async () => {
     await startUp();
-    await loadPlaylist(stateVars.playlistSettings.playlistName)
+    await playlistController.load(stateVars.playlistSettings.playlistName)
         .catch(async () => {
             // Trying to fetch playlist based on `last-playlist.json` data if the playlist's json doesn't exist.
             // Ideally, this function should check `last-playlist.json` and other important json like `appSettings.json` BEFORE the app launch,
             // will do this in the future.
             await window.playlistAPI.fetchDataFromYT(stateVars.playlistSettings.playlistID);
-            await loadPlaylist(stateVars.playlistSettings.playlistName);
+            await playlistController.load(stateVars.playlistSettings.playlistName);
         }).finally(() => {
             // Turn off loader
             loader("off");
