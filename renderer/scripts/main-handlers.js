@@ -1,13 +1,13 @@
 import { stateVars, stateElements } from "./states.js";
 import { debounce, jumpTo, search, resetSearch, loader, getCurrentMusicPosition } from "./utils.js";
-import { changePlayer, playlistController, playNext, playPrevious, playerController, randomizer } from "./main-controllers.js";
+import { playlistController, playNext, playPrevious, playerController, randomizer } from "./main-controllers.js";
 
 export function assignSongsContainer() {
     stateVars.songs = document.querySelectorAll(".music-container");
 
     for (let s of stateVars.songs) {
         s.addEventListener("click", (e) => {
-            changePlayer(e.currentTarget);
+            playerController.changePlayer(e.currentTarget);
         });
     }
 }
@@ -85,7 +85,7 @@ function assignButtons() {
 
     // State Control button
     stateElements.stateControl.addEventListener("click", () => {
-        playerController(player.getPlayerState(), stateVars.playingNow, false);
+        playerController.changeState(player.getPlayerState(), stateVars.playingNow, false);
     });
 
     // Info
@@ -103,7 +103,7 @@ function assignCustomShortcuts() {
         if (e.key == " " && document.activeElement != document.querySelector("input#search")) {
             e.preventDefault();
             if (stateVars.playingNow != null) {
-                playerController(player.getPlayerState(), stateVars.playingNow);
+                playerController.changeState(player.getPlayerState(), stateVars.playingNow);
             }
         }
     });

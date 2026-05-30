@@ -15,15 +15,15 @@ function onYouTubePlayerAPIReady() {
         events: {
             "onStateChange": (e) => {
                 if (e.data == 1 || e.data == 2) {
-                    window.playerController.playingNow ? window.playerController(e.data, window.playerController.playingNow, true) : null;
+                    window.ytPlayer.playingNow ? window.ytPlayer.changeState(e.data, window.ytPlayer.playingNow, true) : null;
                 }
 
                 if (e.data == 0) {
-                    window.playerController.playNext();
+                    window.ytPlayer.playNext();
                 }
             },
             "onError": (e) => {
-                setTimeout(window.playerController.playNext, 1000);
+                setTimeout(window.ytPlayer.playNext, 1000);
             },
         },
     });

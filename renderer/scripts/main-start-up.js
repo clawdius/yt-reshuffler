@@ -17,9 +17,10 @@ async function startUp() {
     title.innerHTML = stateVars.playlistSettings.playlistName;
 
     // Register the function and variables to global window for youtube embed which is not a module
-    window.playerController = playerController;
-    window.playerController.playNext = playNext;
-    Object.defineProperty(window.playerController, "playingNow", {
+    window.ytPlayer = {};
+    window.ytPlayer.changeState = playerController.changeState;
+    window.ytPlayer.playNext = playNext;
+    Object.defineProperty(window.ytPlayer, "playingNow", {
         get: () => stateVars.playingNow,
     });
 
