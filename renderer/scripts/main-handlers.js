@@ -1,6 +1,6 @@
 import { stateVars, stateElements } from "./states.js";
 import { debounce, jumpTo, search, resetSearch, loader, getCurrentMusicPosition } from "./utils.js";
-import { playlistController, playNext, playPrevious, playerController, randomizer } from "./main-controllers.js";
+import { playlistController, playerController, randomizer } from "./main-controllers.js";
 
 export function assignSongsContainer() {
     stateVars.songs = document.querySelectorAll(".music-container");
@@ -73,13 +73,13 @@ function assignButtons() {
     // -- Main Controls
     // Previous button
     stateElements.previousControl.addEventListener("click", () => {
-        playPrevious();
+        playerController.changeDirection.previous();
         jumpTo(getCurrentMusicPosition() + 1);
     });
 
     // Next button
     stateElements.nextControl.addEventListener("click", () => {
-        playNext();
+        playerController.changeDirection.next();
         jumpTo(getCurrentMusicPosition() + 1);
     });
 

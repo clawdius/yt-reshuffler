@@ -4,67 +4,6 @@ import { changeLayout, jumpTo, resetSearch, getCurrentMusicPosition, channelClea
 import { stateVars, stateElements } from "./states.js";
 import { assignSongsContainer } from "./main-handlers.js";
 
-export function playNext() {
-    if (stateVars.playingNow != null) {
-        // -- Empty search value, just play next.
-        if (stateElements.searchInput.value === "") {
-            let curr = getCurrentMusicPosition();
-            curr == stateVars.songs.length - 1 ? (curr = -1) : curr;
-            return playerController.changePlayer(stateVars.songs[curr + 1]);
-        }
-
-        // -- Non-empty search value
-        // List all the non-hidden music container
-        const visibleCont = document.querySelectorAll(".music-container:not(.hidden)");
-
-        // Prevent empty visible container to be selected
-        if (visibleCont.length > 0) {
-            // Case of only 1 search appear, go back to 0 second
-            if (visibleCont.length == 1) {
-                return player.seekTo(0);
-            } else {
-                // Find the current music position based on visible container
-                let curr = getCurrentMusicPosition("visible", visibleCont);
-                curr == visibleCont.length - 1 ? (curr = -1) : curr;
-                return playerController.changePlayer(visibleCont[curr + 1]);
-            }
-        }
-    }
-}
-
-export function playPrevious() {
-    if (stateVars.playingNow != null) {
-        // -- Reset music
-        // Resets to 0 second if the music current time is more than 3 seconds
-        if (Math.floor(player.getCurrentTime() >= 3)) {
-            return player.seekTo(0);
-        }
-
-        // -- Empty search value
-        if (stateElements.searchInput.value === "") {
-            let curr = getCurrentMusicPosition();
-            curr == 0 ? (curr = stateVars.songs.length) : curr;
-            return playerController.changePlayer(stateVars.songs[curr - 1]);
-        }
-
-        // -- Non-empty search value
-        // List all the non-hidden music container
-        const visibleCont = document.querySelectorAll(".music-container:not(.hidden)");
-
-        if (visibleCont.length > 0) {
-            // Case of only 1 search appear, go back to 0 second
-            if (visibleCont.length == 1) {
-                return player.seekTo(0);
-            } else {
-                // Find the current music position based on visible container
-                let curr = getCurrentMusicPosition("visible", visibleCont);
-                curr == 0 ? (curr = visibleCont.length) : curr;
-                return playerController.changePlayer(visibleCont[curr - 1]);
-            }
-        }
-    }
-}
-
 export function randomizer() {
     const rIndex = Math.floor(Math.random() * stateVars.songs.length);
     return playerController.changePlayer(stateVars.songs[rIndex]);
@@ -160,8 +99,65 @@ export let playerController = {
         }
     },
     changeDirection: {
-        next() {},
-        previous() {},
+        next() {
+            if (stateVars.playingNow != null) {
+                // -- Empty search value, just play next.
+                if (stateElements.searchInput.value === "") {
+                    let curr = getCurrentMusicPosition();
+                    curr == stateVars.songs.length - 1 ? (curr = -1) : curr;
+                    return playerController.changePlayer(stateVars.songs[curr + 1]);
+                }
+
+                // -- Non-empty search value
+                // List all the non-hidden music container
+                const visibleCont = document.querySelectorAll(".music-container:not(.hidden)");
+
+                // Prevent empty visible container to be selected
+                if (visibleCont.length > 0) {
+                    // Case of only 1 search appear, go back to 0 second
+                    if (visibleCont.length == 1) {
+                        return player.seekTo(0);
+                    } else {
+                        // Find the current music position based on visible container
+                        let curr = getCurrentMusicPosition("visible", visibleCont);
+                        curr == visibleCont.length - 1 ? (curr = -1) : curr;
+                        return playerController.changePlayer(visibleCont[curr + 1]);
+                    }
+                }
+            }
+        },
+        previous() {
+            if (stateVars.playingNow != null) {
+                // -- Reset music
+                // Resets to 0 second if the music current time is more than 3 seconds
+                if (Math.floor(player.getCurrentTime() >= 3)) {
+                    return player.seekTo(0);
+                }
+
+                // -- Empty search value
+                if (stateElements.searchInput.value === "") {
+                    let curr = getCurrentMusicPosition();
+                    curr == 0 ? (curr = stateVars.songs.length) : curr;
+                    return playerController.changePlayer(stateVars.songs[curr - 1]);
+                }
+
+                // -- Non-empty search value
+                // List all the non-hidden music container
+                const visibleCont = document.querySelectorAll(".music-container:not(.hidden)");
+
+                if (visibleCont.length > 0) {
+                    // Case of only 1 search appear, go back to 0 second
+                    if (visibleCont.length == 1) {
+                        return player.seekTo(0);
+                    } else {
+                        // Find the current music position based on visible container
+                        let curr = getCurrentMusicPosition("visible", visibleCont);
+                        curr == 0 ? (curr = visibleCont.length) : curr;
+                        return playerController.changePlayer(visibleCont[curr - 1]);
+                    }
+                }
+            }
+        },
     },
 };
 

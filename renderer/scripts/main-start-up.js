@@ -1,7 +1,7 @@
 import { stateVars, stateElements } from "./states.js";
 import * as HTMLs from "./HTMLs.js";
 import { assignHandlers } from "./main-handlers.js";
-import { playerController, playlistController, playNext } from "./main-controllers.js";
+import { playerController, playlistController} from "./main-controllers.js";
 import { loader } from "./utils.js";
 
 async function startUp() {
@@ -19,7 +19,7 @@ async function startUp() {
     // Register the function and variables to global window for youtube embed which is not a module
     window.ytPlayer = {};
     window.ytPlayer.changeState = playerController.changeState;
-    window.ytPlayer.playNext = playNext;
+    window.ytPlayer.playNext = playerController.changeDirection.next;
     Object.defineProperty(window.ytPlayer, "playingNow", {
         get: () => stateVars.playingNow,
     });
