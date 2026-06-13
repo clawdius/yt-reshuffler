@@ -21,26 +21,35 @@ async function fetchDataFromYT(id) {
     let nextPage = ``;
 
     let cleanItems = [];
-    let counter = 1;
+    let counter = 1, good = 0, bad = 0;
 
     while (true) {
         const resItems = await fetch(urlAPI + nextPage);
         const songs = await resItems.json();
 
         for (let d of songs.items) {
+
+            // Prevent deleted videos to get fetched, skip to next item
+            if(d.snippet.videoOwnerChannelTitle == undefined) {
+                bad++;
+                continue;
+            }
+
             cleanItems.push({
                 "title": d.snippet.title,
-                "channel": d.snippet.videoOwnerChannelTitle == undefined ? "Deleted Video" : d.snippet.videoOwnerChannelTitle.includes("Release - Topic") ? "Various Artists" : d.snippet.videoOwnerChannelTitle,
+                "channel": d.snippet.videoOwnerChannelTitle.includes("Release - Topic") ? "Various Artists" : d.snippet.videoOwnerChannelTitle,
                 "id": d.snippet.resourceId.videoId,
                 "thumbnail": d.snippet.thumbnails.maxres ? true : false,
             });
+
+            good++;
         }
 
         apiLogger.info(`Fetching playlist items from Youtube (${counter})`, { type: "YT" });
 
         if (!songs.nextPageToken) {
             playlist.metadata.count = songs.pageInfo.totalResults;
-            apiLogger.info(`Done fetching ${playlist.metadata.count} songs`, { type: "YT" });
+            apiLogger.info(`Done fetching ${playlist.metadata.count} songs, Cleaned ${good} songs, Discarded ${bad} songs`, { type: "YT" });
             break;
         }
 
