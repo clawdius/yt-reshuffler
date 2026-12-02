@@ -1,7 +1,7 @@
 const { contextBridge, ipcRenderer } = require("electron");
 
 contextBridge.exposeInMainWorld("playlistSettings", {
-    getLastPlaylist: () => ipcRenderer.invoke("get-last-playlist"),
+    getLastSessionData: () => ipcRenderer.invoke("get-last-session-data"),
     getSettingsValue: () => ipcRenderer.invoke("get-settings-value"),
 });
 

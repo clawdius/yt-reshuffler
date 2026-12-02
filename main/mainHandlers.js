@@ -4,8 +4,8 @@ const { rpcSetActivity } = require("./rpc/richPresenceUtils");
 const { appLogger } = require("./utils/loggerSettings");
 
 function setupMainHandlers(handlersData) {
-    ipcMain.handle("get-last-playlist", async (e) => {
-        return await playlistUtils.getLastPlaylist();
+    ipcMain.handle("get-last-session-data", async (e) => {
+        return await playlistUtils.getLastSessionData();
     });
 
     ipcMain.handle("get-settings-value", async (e) => {

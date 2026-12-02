@@ -6,7 +6,7 @@ import { loader } from "./utils.js";
 
 async function startUp() {
     // Set first loaded playlist
-    const last = await window.playlistSettings.getLastPlaylist();
+    const last = await window.playlistSettings.getLastSessionData();
 
     stateVars.playlistSettings = {
         playlistName: last.lastPlaylistName,

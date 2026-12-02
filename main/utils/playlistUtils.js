@@ -21,16 +21,17 @@ async function fetchDataFromYT(id) {
     let nextPage = ``;
 
     let cleanItems = [];
-    let counter = 1, good = 0, bad = 0;
+    let counter = 1,
+        good = 0,
+        bad = 0;
 
     while (true) {
         const resItems = await fetch(urlAPI + nextPage);
         const songs = await resItems.json();
 
         for (let d of songs.items) {
-
             // Prevent deleted videos to get fetched, skip to next item
-            if(d.snippet.videoOwnerChannelTitle == undefined) {
+            if (d.snippet.videoOwnerChannelTitle == undefined) {
                 bad++;
                 continue;
             }
@@ -90,8 +91,14 @@ async function loadPlaylist(name) {
     }
 }
 
-async function getLastPlaylist() {
-    return JSON.parse(await fs.readFile(`./conf/playlistSettings.json`));
+async function getLastSessionData() {
+    let parsed = JSON.parse(await fs.readFile(`./conf/playlistSettings.json`));
+    let lastSessionData = {
+        lastPlaylistName: parsed.lastPlaylistName,
+        lastPlaylistID: parsed.lastPlaylistID,
+    };
+
+    return lastSessionData;
 }
 
 module.exports = {
@@ -99,5 +106,5 @@ module.exports = {
     shufflePlaylist,
     savePlaylist,
     loadPlaylist,
-    getLastPlaylist,
+    getLastSessionData,
 };
